@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Список задач</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Личный фокус</p>
+        <h1>Список задач</h1>
+        <p class="subtitle">Добавляйте дела, отмечайте готовое и держите день под контролем.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="new-task-heading">
+        <h2 id="new-task-heading">Новая задача</h2>
+        <form id="task-form">
+          <label for="title">Название</label>
+          <input id="title" name="title" maxlength="255" required placeholder="Например, подготовить отчёт">
+          <label for="description">Описание <span>(необязательно)</span></label>
+          <textarea id="description" name="description" maxlength="2000" rows="3" placeholder="Короткая заметка к задаче"></textarea>
+          <button type="submit">Добавить задачу</button>
+          <p id="form-error" class="message error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="tasks-section" aria-labelledby="tasks-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Сегодня</p>
+            <h2 id="tasks-heading">Ваши задачи</h2>
+          </div>
+          <span id="task-count" class="count">0</span>
+        </div>
+        <p id="list-message" class="message" role="status">Загрузка задач...</p>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
